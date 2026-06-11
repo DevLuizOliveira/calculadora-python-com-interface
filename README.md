@@ -4,12 +4,13 @@
 ![CustomTkinter](https://img.shields.io/badge/UI-CustomTkinter-darkblue.svg)
 ![License](https://img.shields.io/badge/license-MIT-green.svg)
 
-Uma calculadora desktop moderna com interface gráfica (GUI) desenvolvida em Python utilizando a biblioteca **CustomTkinter**. O projeto evoluiu de uma ferramenta de terminal simples para um aplicativo completo, contando com suporte a múltiplos operadores sequenciais e um **sistema de histórico persistente** salvo em arquivo JSON.
+Uma calculadora desktop moderna com interface gráfica (GUI) desenvolvida em Python utilizando a biblioteca **CustomTkinter**. O projeto evoluiu de uma ferramenta de terminal simples para um aplicativo completo, contando com suporte a múltiplos operadores sequenciais, um **sistema de histórico persistente** e **instalação automática de dependências**.
 
 ---
 
 ## 🚀 Funcionalidades Completas
 
+* **Instalação Inteligente (Auto-Installer):** Esqueça o `pip install`. O script verifica automaticamente se o CustomTkinter está instalado; caso não esteja, ele faz o download e a instalação em segundo plano antes de abrir a calculadora.
 * **Interface Visual Moderna (GUI):** Visual minimalista em modo escuro nativo com botões categorizados por cores para melhorar a usabilidade.
 * **Suporte a Múltiplos Operadores:** Capaz de processar expressões matemáticas com mais de uma operação de uma só vez (ex: `10 + 5 X 2 ÷ 4`), respeitando a ordem e precedência real dos operadores.
 * **Histórico Persistente (Salvar e Carregar):** Todas as operações bem-sucedidas são gravadas no arquivo local `Historico.json`. Ao clicar no botão de histórico, uma janela secundária deslizante (`CTkScrollableFrame`) é aberta exibindo as últimas contas de baixo para cima.
@@ -39,36 +40,27 @@ Uma calculadora desktop moderna com interface gráfica (GUI) desenvolvida em Pyt
 
 ## 💻 Destaques do Código
 
-O coração do processamento utiliza uma substituição segura dos caracteres visuais da interface pelos operadores interpretáveis do Python através da função `eval()`, seguida do armazenamento imediato em arquivo estruturado:
+Além da validação e cálculo via `eval()`, o projeto agora conta com um importador seguro que prepara o ambiente automaticamente para qualquer usuário:
 
 ```python
-# Tratamento de caracteres e avaliação matemática robusta
-entradatratada = expressao.replace("÷", "/").replace("X", "*")
-resultado = eval(entradatratada)
-
-# Persistência dos dados no histórico JSON
-historico = carregar_banco()
-historico.append(f"{conta_original} = {res_str}")
-salvar_banco(historico)
+# Tenta importar o customtkinter, se não conseguir, baixa e instala sozinho!
+try:
+    import customtkinter as ctk
+except ImportError:
+    print("CustomTkinter não encontrado! Baixando e instalando automaticamente...")
+    subprocess.check_call([sys.executable, "-m", "pip", "install", "customtkinter"])
+    import customtkinter as ctk
 ```
 
 ---
 
 ## 📦 Como Executar o Projeto
 
-### Pré-requisitos
-Além do Python 3.12 instalado, este projeto necessita da biblioteca `customtkinter` para renderizar a interface gráfica.
-
-Instale a dependência via terminal utilizando o pip:
-```bash
-pip install customtkinter
-```
-
-### Passo a Passo
+O projeto agora é totalmente **Plug and Play**. Você só precisa ter o Python instalado na sua máquina!
 
 **1. Clone este repositório:**
 ```bash
-git clone [https://github.com/DevLuizOliveira/calculadora-em-python.git](https://github.com/DevLuizOliveira/calculadora-em-python.git)
+git clone https://github.com/DevLuizOliveira/calculadora-em-python.git
 ```
 
 **2. Navegue até a pasta:**
@@ -80,6 +72,7 @@ cd calculadora-em-python
 ```bash
 python calculadora.py
 ```
+*(Se for a sua primeira vez rodando, aguarde alguns segundos enquanto o programa configura a interface gráfica para você!)*
 
 ---
 

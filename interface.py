@@ -1,6 +1,15 @@
+import subprocess
+import sys
 import json
 import os
-import customtkinter as ctk
+
+
+try:
+    import customtkinter as ctk
+except ImportError:
+    print("CustomTkinter não encontrado! Baixando e instalando automaticamente...")
+    subprocess.check_call([sys.executable, "-m", "pip", "install", "customtkinter"])
+    import customtkinter as ctk
 
 ARQUIVO_BD = "Historico.json"
 
@@ -11,7 +20,6 @@ root.resizable(False, False)
 
 expressao = ""
 
-
 def carregar_banco():
     if os.path.exists(ARQUIVO_BD):
         try:
@@ -21,11 +29,9 @@ def carregar_banco():
             return []
     return []
 
-
 def salvar_banco(dados):
     with open(ARQUIVO_BD, "w", encoding="utf-8") as arquivo:
         json.dump(dados, arquivo, indent=4, ensure_ascii=False)
-
 
 def clique_botao(valor):
     global expressao
@@ -43,11 +49,13 @@ def clique_botao(valor):
             entradatratada = expressao.replace("÷", "/").replace("X", "*")
             resultado = eval(entradatratada)
 
+            # Transforma em inteiro se o número for redondo (ex: 5.0 vira 5)
             if isinstance(resultado, float) and resultado.is_integer():
                 res_str = str(int(resultado))
             else:
                 res_str = str(resultado)
 
+            # Salva no banco de dados
             historico = carregar_banco()
             historico.append(f"{conta_original} = {res_str}")
             salvar_banco(historico)
@@ -66,7 +74,6 @@ def clique_botao(valor):
 
     label_display.configure(text=expressao)
 
-
 def abrir_historico():
     janela_historico = ctk.CTkToplevel(root)
     janela_historico.title("Histórico")
@@ -84,13 +91,14 @@ def abrir_historico():
     frame_lista.pack(pady=10, padx=10, fill="both", expand=True)
 
     historico = carregar_banco()
+    # Mostra os itens de baixo para cima (do mais novo para o mais antigo)
     for conta in reversed(historico):
         lbl_conta = ctk.CTkLabel(
             frame_lista, text=conta, font=("Arial", 16), anchor="e"
         )
         lbl_conta.pack(padx=10, pady=6, fill="x")
 
-
+# --- Interface Gráfica ---
 calculadora = ctk.CTkFrame(root, width=400, height=600)
 calculadora.pack(pady=20)
 calculadora.pack_propagate(False)
